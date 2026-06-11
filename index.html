@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ameya Gupta | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 600; }
+        .section-header { font-size: 2.5rem; line-height: 2.75rem; font-weight: 700; letter-spacing: -0.03em; }
+        .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; }
+        .matrix-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; opacity: 0.9; }
+        .three-container { position: relative; z-index: 2; }
+        .progress-bar { height: 8px; background: linear-gradient(to right, #a78bfa, #67e8f9); border-radius: 9999px; transition: width 1.5s ease; }
+    </style>
+</head>
+<body class="bg-[#0F0A1F] text-white">
+
+    <!-- INITIALIZING SCREEN -->
+    <div id="loading-screen" class="fixed inset-0 z-[100] bg-[#0F0A1F] flex items-center justify-center">
+        <div class="text-center">
+            <div class="mb-6">
+                <i class="fa-solid fa-satellite text-6xl text-purple-400 animate-pulse"></i>
+            </div>
+            <div class="font-display text-4xl font-bold tracking-[3px] mb-2">INITIALIZING</div>
+            <div class="text-purple-400 text-xl tracking-[4px]">PORTFOLIO v2027</div>
+            <div class="mt-8 w-64 mx-auto">
+                <div class="h-1 bg-white/20 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-1 bg-gradient-to-r from-purple-500 via-cyan-400 to-purple-500 w-0 transition-all duration-[3200ms]"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Button -->
+    <div class="fixed top-5 right-5 z-[60]">
+        <button id="music-toggle" class="flex items-center gap-x-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 hover:bg-white/20 transition-all text-sm">
+            <i class="fa-solid fa-music"></i>
+            <span id="music-text">Play Music</span>
+        </button>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="backgroundmusic.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0F0A1F]/90 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center">
+                    <span class="font-bold text-lg">AG</span>
+                </div>
+                <span class="font-display text-2xl font-semibold tracking-tight">Ameya Gupta</span>
+            </div>
+            <div class="hidden md:flex items-center gap-x-8 text-sm">
+                <a href="#about" class="hover:text-purple-400">About</a>
+                <a href="#education" class="hover:text-purple-400">Education</a>
+                <a href="#experience" class="hover:text-purple-400">Experience</a>
+                <a href="#projects" class="hover:text-purple-400">Projects</a>
+                <a href="#timeline" class="hover:text-purple-400">Journey</a>
+                <a href="#honors" class="hover:text-purple-400">Honors</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden pt-16">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#0a0a1f] via-[#0F0A1F] to-[#1A0F3D]"></div>
+        <canvas id="matrix-canvas" class="matrix-canvas"></canvas>
+        <div id="three-container" class="three-container absolute z-20 w-[380px] h-[380px] md:w-[480px] md:h-[480px]"></div>
+        
+        <div class="relative z-30 max-w-5xl px-6 text-center">
+            <div class="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 mb-6">
+                <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                <span class="text-sm font-medium tracking-wider">HIGH SCHOOL SENIOR • CLASS OF 2027</span>
+            </div>
+            <h1 class="font-display text-7xl md:text-8xl font-bold tracking-tighter mb-4">AMEYA GUPTA</h1>
+            <p class="max-w-2xl mx-auto text-2xl md:text-3xl text-white/90 font-light tracking-tight mb-8">
+                NASA Intern • AI Explorers Founder<br>
+                VEX Robotics Leader • 800 Math SAT
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#about" class="group px-8 py-4 rounded-2xl bg-white text-[#0F0A1F] font-semibold flex items-center justify-center gap-x-3 hover:bg-white/90 transition-all">
+                    Explore My Work <i class="fa-solid fa-arrow-right group-active:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="Ameya_Gupta_Resume.pdf" download class="px-8 py-4 rounded-2xl border border-white/30 hover:bg-white/10 flex items-center justify-center gap-x-3 font-semibold transition-all">
+                    <i class="fa-solid fa-download"></i> Download Resume
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT ME (WITH PERSONAL PHOTO) -->
+    <section id="about" class="max-w-6xl mx-auto px-6 py-16 border-t border-white/10">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Text Content -->
+            <div>
+                <div class="text-purple-400 text-sm tracking-[3px] mb-3">ABOUT ME</div>
+                <h2 class="section-header mb-6">High school senior building things that matter.</h2>
+                
+                <div class="space-y-4 text-lg text-white/80">
+                    <p>I'm a senior at Jesuit High School in Folsom, California passionate about electrical engineering, AI, competitive math, and robotics. I love creating real impact through research, teaching, and building tools that help others.</p>
+                    
+                    <p>I founded <span class="font-semibold text-white">AI Explorers</span> to teach younger students artificial intelligence. I have also contributed to educational YouTube content on channels like <strong>ProCoderGaming</strong> and <strong>COGNITAUR</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Personal Photo -->
+            <div class="flex justify-center md:justify-end">
+                <div class="relative">
+                    <img src="profile.jpg" 
+                         alt="Ameya Gupta" 
+                         class="w-80 h-80 object-cover rounded-3xl border-2 border-white/20 shadow-2xl">
+                    <div class="absolute -bottom-3 -right-3 bg-[#0F0A1F] px-4 py-1 rounded-full border border-white/20 text-sm">
+                        Class of 2027
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="max-w-5xl mx-auto px-6 py-16 border-t border-white/10">
+        <div class="text-center mb-10">
+            <div class="text-purple-400 text-sm tracking-[3px] mb-2">BACKGROUND</div>
+            <h2 class="section-header">Education &amp; Test Scores</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="glass p-8">
+                <h3 class="font-semibold text-xl mb-4">Jesuit High School — Sacramento, CA</h3>
+                <div class="text-white/70">Class of 2027 • Weighted GPA 4.0+</div>
+                <div class="mt-4 text-sm">Relevant Courses: AP Precalculus, AP Calculus, AP Physics, AP Computer Science, AP Economics, AP Psychology, AP English Literature, AP Statistics</div>
+            </div>
+            <div class="glass p-8">
+                <h3 class="font-semibold text-xl mb-4">Test Scores</h3>
+                <div class="space-y-3">
+                    <div>
+                        <span class="text-4xl font-bold text-emerald-400">1450</span>
+                        <span class="text-white/60 ml-2">(2nd attempt)</span>
+                    </div>
+                    <div class="text-emerald-400 font-semibold text-xl">800 Math — Perfect Score</div>
+                    <div class="text-white/70">SAT 1st attempt: 1390 • PSAT: 1400 (95th percentile)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="max-w-5xl mx-auto px-6 py-16 border-t border-white/10">
+        <div class="text-center mb-10">
+            <div class="text-purple-400 text-sm tracking-[3px] mb-2">EXPERIENCE</div>
+            <h2 class="section-header">Experience</h2>
+        </div>
+        <div class="space-y-6">
+            <div class="glass p-8 border-l-4 border-purple-500">
+                <div class="font-semibold text-xl">Aerospace Research Intern — NASA (2026)</div>
+                <div class="text-purple-400 text-sm mb-2">Highly Selective National Program</div>
+                <p class="text-white/80">Gained hands-on aerospace research experience and strengthened technical documentation & data analysis skills.</p>
+            </div>
+            <div class="glass p-8">
+                <div class="font-semibold text-xl">Math Instructor — Mathnasium (2025–2027)</div>
+                <div class="text-purple-400 text-sm mb-2">1.5+ Years</div>
+                <p class="text-white/80">Taught K–12 students and developed individualized learning plans.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEADERSHIP & PROJECTS -->
+    <section id="projects" class="max-w-5xl mx-auto px-6 py-16 border-t border-white/10">
+        <div class="text-center mb-10">
+            <div class="text-purple-400 text-sm tracking-[3px] mb-2">LEADERSHIP</div>
+            <h2 class="section-header">Leadership &amp; Projects</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="glass p-8">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <img src="ai-explorers.png" class="w-9 h-9" alt="">
+                    <div>
+                        <div class="font-semibold text-xl">Founder &amp; Lead Instructor — AI Explorers</div>
+                        <div class="text-purple-400 text-sm">2026 – Present</div>
+                    </div>
+                </div>
+                <p class="text-white/80">Founded a youth AI education initiative and designed a full 2-week summer AI program.</p>
+            </div>
+            <div class="glass p-8">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <img src="vex.png" class="w-9 h-9" alt="">
+                    <div>
+                        <div class="font-semibold text-xl">VEX Robotics — Cognitaur 29712C</div>
+                        <div class="text-purple-400 text-sm">3 Seasons • Scouter, Programmer &amp; Content Creator</div>
+                    </div>
+                </div>
+                <p class="text-white/80">Qualified for VEX World Championship. Produced and edited 18+ official team videos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNICAL PROJECTS -->
+    <section class="max-w-5xl mx-auto px-6 py-16 border-t border-white/10">
+        <div class="text-center mb-10">
+            <div class="text-purple-400 text-sm tracking-[3px] mb-2">GITHUB</div>
+            <h2 class="section-header">Technical Projects</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="glass p-8">
+                <div class="font-semibold text-xl mb-1">GNNS (Global News Networking System)</div>
+                <div class="text-purple-400 text-sm mb-3">Schoolwide News Platform</div>
+                <p class="text-white/80">Created a schoolwide news system that grew into a major platform by the end of junior year.</p>
+            </div>
+            <div class="glass p-8">
+                <div class="font-semibold text-xl mb-1">Ping Pong Is Fun</div>
+                <div class="text-purple-400 text-sm mb-3">JavaScript / HTML / CSS</div>
+                <p class="text-white/80">Built a fully interactive browser-based Pong game from scratch using vanilla JS, HTML Canvas, and CSS.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timeline" class="max-w-5xl mx-auto px-6 py-16 border-t border-white/10">
+        <div class="text-center mb-10">
+            <div class="text-purple-400 text-sm tracking-[3px] mb-2">MY JOURNEY</div>
+            <h2 class="section-header">Timeline</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 mb-10">
+            <img src="timeline1.png" class="rounded-2xl w-full" alt="">
+            <img src="timeline2.png" class="rounded-2xl w-full" alt="">
+            <img src="timeline3.png" class="rounded-2xl w-full" alt="">
+        </div>
+
+        <div class="max-w-3xl mx-auto space-y-8">
+            <div class="flex gap-6">
+                <div class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center flex-shrink-0"><span class="text-sm font-bold">1</span></div>
+                <div><strong>2023–24 • Freshman Year:</strong> Joined Mathletes and ranked Top 5 in school.</div>
+            </div>
+            <div class="flex gap-6">
+                <div class="w-8 h-8 rounded-full bg-violet-500 flex items-center justify-center flex-shrink-0"><span class="text-sm font-bold">2</span></div>
+                <div><strong>2024–25 • Sophomore Year:</strong> Joined VEX Robotics + started as Mathnasium instructor. Earned First Honors.</div>
+            </div>
+            <div class="flex gap-6">
+                <div class="w-8 h-8 rounded-full bg-cyan-400 flex items-center justify-center flex-shrink-0"><span class="text-sm font-bold">3</span></div>
+                <div><strong>2025–26 • Junior Year:</strong> Qualified for VEX Worlds, won 1st at Diamond in the Desert, earned AP Scholar + 800 Math SAT.</div>
+            </div>
+            <div class="flex gap-6">
+                <div class="w-8 h-8 rounded-full bg-emerald-400 flex items-center justify-center flex-shrink-0"><span class="text-sm font-bold">4</span></div>
+                <div><strong>2026–27 • Senior Year:</strong> NASA Internship + Founded AI Explorers + VEX Think Award.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HONORS & AWARDS -->
+    <section id="honors" class="max-w-5xl mx-auto px-6 py-16 border-t border-white/10">
+        <div class="text-center mb-10">
+            <div class="text-purple-400 text-sm tracking-[3px] mb-2">RECOGNITION</div>
+            <h2 class="section-header">Honors &amp; Awards</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="glass p-8">
+                <h3 class="font-semibold text-xl mb-4">VEX Robotics</h3>
+                <div class="space-y-2 text-white/90">
+                    <div>• <strong>2×</strong> US Open &amp; States Qualifier</div>
+                    <div>• <strong>2×</strong> Excellence Award</div>
+                    <div>• <strong>4×</strong> Tournament Champion</div>
+                    <div>• <strong>4×</strong> Amaze Award</div>
+                    <div>• <strong>1×</strong> Think Award (California Region 2)</div>
+                    <div>• <strong>2×</strong> Robot Skills Champion</div>
+                </div>
+            </div>
+            <div class="glass p-8">
+                <h3 class="font-semibold text-xl mb-4">Academic &amp; Service</h3>
+                <div class="space-y-2 text-white/90">
+                    <div>• <strong>800/800</strong> Math SAT</div>
+                    <div>• AP Scholar Award</div>
+                    <div>• Top Scorer — Mathletes Junior Bracket</div>
+                    <div>• St. Thomas More Award (Jesuit, 2026)</div>
+                    <div>• Multiple First Honors (4.0+ GPA)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="max-w-5xl mx-auto px-6 py-16 border-t border-white/10">
+        <div class="text-center mb-10">
+            <div class="text-purple-400 text-sm tracking-[3px] mb-2">CREDENTIALS</div>
+            <h2 class="section-header">Certifications</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass p-6 flex items-center gap-x-4">
+                <img src="sololearn.png" class="w-8 h-8" alt="">
+                <div>Introduction to Python — SoloLearn</div>
+            </div>
+            <div class="glass p-6 flex items-center gap-x-4">
+                <img src="sololearn.png" class="w-8 h-8" alt="">
+                <div>Python Intermediate — SoloLearn</div>
+            </div>
+            <div class="glass p-6 flex items-center gap-x-4">
+                <img src="sololearn.png" class="w-8 h-8" alt="">
+                <div>Introduction to Java — SoloLearn</div>
+            </div>
+            <div class="glass p-6 flex items-center gap-x-4">
+                <img src="sololearn.png" class="w-8 h-8" alt="">
+                <div>Generative AI in Practice — SoloLearn</div>
+            </div>
+            <div class="glass p-6 flex items-center gap-x-4">
+                <img src="microsoft.png" class="w-8 h-8" alt="">
+                <div>Python Programming Fundamentals — Microsoft (2026)</div>
+            </div>
+            <div class="glass p-6 flex items-center gap-x-4">
+                <img src="ibm.png" class="w-8 h-8" alt="">
+                <div>Introduction to Data Analytics — IBM (2026)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VOLUNTEERING -->
+    <section class="max-w-5xl mx-auto px-6 py-16 border-t border-white/10">
+        <div class="text-center mb-10">
+            <div class="text-purple-400 text-sm tracking-[3px] mb-2">SERVICE</div>
+            <h2 class="section-header">Volunteering &amp; Service</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="glass p-8">
+                <div class="font-semibold text-xl mb-2">Meristem • Fair Oaks, CA</div>
+                <p class="text-white/80">Volunteer since August 2024. Support students with diverse learning needs.</p>
+            </div>
+            <div class="glass p-8">
+                <div class="font-semibold text-xl mb-2">L’ARCHE Seattle • Seattle, WA</div>
+                <p class="text-white/80">Completed a 1-week residential service immersion trip.</p>
+            </div>
+            <div class="glass p-8 md:col-span-2">
+                <div class="font-semibold text-xl mb-2">Suvidha International • Summer 2025</div>
+                <p class="text-white/80">Online Tutor for Integrated Math 2.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS WITH VISUAL BARS -->
+    <section id="skills" class="max-w-5xl mx-auto px-6 py-16 border-t border-white/10">
+        <div class="text-center mb-10">
+            <div class="text-purple-400 text-sm tracking-[3px] mb-2">TOOLKIT</div>
+            <h2 class="section-header">Skills &amp; Technologies</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-x-12 gap-y-8 max-w-4xl mx-auto">
+            <!-- Programming -->
+            <div>
+                <div class="text-purple-400 font-semibold mb-4">PROGRAMMING</div>
+                <div class="space-y-5">
+                    <div>
+                        <div class="flex justify-between mb-1"><span>Python</span><span class="text-sm text-white/60">Advanced</span></div>
+                        <div class="w-full bg-white/10 rounded-full"><div class="progress-bar w-[90%]"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1"><span>Java</span><span class="text-sm text-white/60">Intermediate</span></div>
+                        <div class="w-full bg-white/10 rounded-full"><div class="progress-bar w-[65%]"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1"><span>VEX Robotics (C++ / Blocks)</span><span class="text-sm text-white/60">Advanced</span></div>
+                        <div class="w-full bg-white/10 rounded-full"><div class="progress-bar w-[85%]"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1"><span>HTML / CSS / JavaScript</span><span class="text-sm text-white/60">Intermediate</span></div>
+                        <div class="w-full bg-white/10 rounded-full"><div class="progress-bar w-[70%]"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Domains -->
+            <div>
+                <div class="text-purple-400 font-semibold mb-4">DOMAINS</div>
+                <div class="space-y-5">
+                    <div>
+                        <div class="flex justify-between mb-1"><span>Mathematics</span><span class="text-sm text-white/60">Expert</span></div>
+                        <div class="w-full bg-white/10 rounded-full"><div class="progress-bar w-[95%]"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1"><span>AI / Generative AI</span><span class="text-sm text-white/60">Intermediate</span></div>
+                        <div class="w-full bg-white/10 rounded-full"><div class="progress-bar w-[75%]"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1"><span>Teaching &amp; Curriculum Design</span><span class="text-sm text-white/60">Advanced</span></div>
+                        <div class="w-full bg-white/10 rounded-full"><div class="progress-bar w-[85%]"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1"><span>Video Production</span><span class="text-sm text-white/60">Intermediate</span></div>
+                        <div class="w-full bg-white/10 rounded-full"><div class="progress-bar w-[65%]"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEY ACHIEVEMENTS SUMMARY -->
+    <section class="max-w-5xl mx-auto px-6 py-16 border-t border-white/10">
+        <div class="text-center mb-10">
+            <div class="text-purple-400 text-sm tracking-[3px] mb-2">HIGHLIGHTS</div>
+            <h2 class="section-header">Key Achievements</h2>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass p-6 text-center">
+                <div class="text-4xl font-bold text-emerald-400 mb-2">NASA</div>
+                <div class="font-semibold">Aerospace Research Intern</div>
+            </div>
+            <div class="glass p-6 text-center">
+                <div class="text-4xl font-bold text-emerald-400 mb-2">800</div>
+                <div class="font-semibold">Perfect Math SAT Score</div>
+            </div>
+            <div class="glass p-6 text-center">
+                <div class="text-4xl font-bold text-emerald-400 mb-2">VEX Worlds</div>
+                <div class="font-semibold">Qualified for World Championship</div>
+            </div>
+            <div class="glass p-6 text-center">
+                <div class="text-4xl font-bold text-emerald-400 mb-2">AI Explorers</div>
+                <div class="font-semibold">Founder &amp; Lead Instructor</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKING CONTACT FORM -->
+    <section id="contact" class="max-w-3xl mx-auto px-6 py-16 border-t border-white/10">
+        <div class="text-center mb-10">
+            <h2 class="section-header mb-4">Let’s connect</h2>
+            <p class="text-white/70">Open to opportunities in electrical engineering, AI, robotics, and education.</p>
+        </div>
+
+        <form action="https://formspree.io/f/xgoblkrq" method="POST" class="glass p-8 rounded-3xl space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm mb-2">Full Name</label>
+                    <input type="text" name="name" required class="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-500">
+                </div>
+                <div>
+                    <label class="block text-sm mb-2">Email Address</label>
+                    <input type="email" name="email" required class="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-500">
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm mb-2">Message</label>
+                <textarea name="message" rows="5" required class="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-500"></textarea>
+            </div>
+            <button type="submit" class="w-full py-4 bg-white text-[#0F0A1F] font-semibold rounded-2xl hover:bg-white/90 transition-all">
+                Send Message
+            </button>
+        </form>
+
+        <div class="flex justify-center gap-4 mt-8">
+            <a href="https://www.linkedin.com/in/ameya-gupta-bb5841305/" target="_blank" class="px-6 py-3 rounded-2xl bg-[#0A66C2] hover:bg-[#004182] flex items-center gap-x-2 text-sm">
+                <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="https://www.instagram.com/ameyagogogo/" target="_blank" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#F56040] via-[#C13584] to-[#405DE6] flex items-center gap-x-2 text-sm">
+                <i class="fa-brands fa-instagram"></i> Instagram
+            </a>
+        </div>
+    </section>
+
+    <script>
+        function startLoadingScreen() {
+            const loading = document.getElementById('loading-screen');
+            const bar = document.getElementById('progress-bar');
+            setTimeout(() => bar.style.width = '100%', 100);
+            setTimeout(() => {
+                loading.style.transition = 'opacity 0.6s';
+                loading.style.opacity = '0';
+                setTimeout(() => loading.style.display = 'none', 600);
+            }, 3500);
+        }
+
+        function initMatrixRain() {
+            const canvas = document.getElementById('matrix-canvas');
+            const ctx = canvas.getContext('2d');
+            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+            resize(); window.addEventListener('resize', resize);
+
+            const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            const fontSize = 14;
+            const columns = Math.floor(canvas.width / fontSize);
+            const drops = Array(columns).fill(1);
+            const colors = ['#fca5a5', '#fdba74', '#fde047', '#bef264', '#67e8f9', '#c084fc'];
+
+            function getColor(y) {
+                const progress = y / canvas.height;
+                const index = Math.min(Math.floor(progress * (colors.length - 1)), colors.length - 2);
+                return colors[index];
+            }
+
+            function draw() {
+                ctx.fillStyle = 'rgba(15, 10, 31, 0.08)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    const y = drops[i] * fontSize;
+                    ctx.fillStyle = getColor(y);
+                    ctx.font = fontSize + 'px monospace';
+                    ctx.fillText(text, i * fontSize, y);
+                    if (y > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                    drops[i]++;
+                }
+            }
+            setInterval(draw, 45);
+        }
+
+        function initEarth() {
+            const container = document.getElementById('three-container');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(65, container.clientWidth / container.clientHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+
+            const textureLoader = new THREE.TextureLoader();
+            const earthMap = textureLoader.load('https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_atmos_2048.jpg');
+            const bumpMap = textureLoader.load('https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_normal_2048.jpg');
+
+            const earth = new THREE.Mesh(new THREE.SphereGeometry(2.1, 64, 64), new THREE.MeshPhongMaterial({ map: earthMap, bumpMap: bumpMap, bumpScale: 0.05, shininess: 10 }));
+            scene.add(earth);
+
+            const lights = new THREE.Mesh(new THREE.SphereGeometry(2.13, 64, 64), new THREE.MeshPhongMaterial({ color: 0xffffff, emissive: 0x00ffff, emissiveIntensity: 0.6, transparent: true, opacity: 0.7 }));
+            scene.add(lights);
+
+            let hue = 0;
+            function animateLights() { hue = (hue + 0.5) % 360; lights.material.emissive.setHSL(hue / 360, 1, 0.6); }
+
+            scene.add(new THREE.AmbientLight(0x404040, 0.4));
+            const sun = new THREE.DirectionalLight(0xffffff, 0.8); sun.position.set(5, 3, 5); scene.add(sun);
+            camera.position.z = 6.2;
+
+            function animate() {
+                requestAnimationFrame(animate);
+                earth.rotation.y += 0.0008;
+                lights.rotation.y += 0.0009;
+                animateLights();
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        function initMusic() {
+            const audio = document.getElementById('bg-music');
+            const button = document.getElementById('music-toggle');
+            const text = document.getElementById('music-text');
+            let playing = false;
+
+            document.addEventListener('click', () => {
+                if (!playing) { audio.volume = 0.4; audio.play().then(() => { playing = true; text.textContent = 'Pause Music'; }); }
+            }, { once: true });
+
+            button.addEventListener('click', e => {
+                e.stopImmediatePropagation();
+                if (!playing) { audio.play().then(() => { playing = true; text.textContent = 'Pause Music'; }); }
+                else { audio.pause(); playing = false; text.textContent = 'Play Music'; }
+            });
+        }
+
+        function init() {
+            startLoadingScreen();
+            initMatrixRain();
+            initEarth();
+            initMusic();
+        }
+        window.onload = init;
+    </script>
+</body>
+</html>
